@@ -50,7 +50,7 @@ class Calendar implements ModelInterface
     public static function fromArray(array $data): static
     {
         return new static(
-            id:               $data['id'] ?? null,
+            id:               isset($data['id']) ? (string) $data['id'] : null,
             googleId:         $data['google_id'] ?? null,
             userId:           (int) ($data['user_id'] ?? 1),
             summary:          $data['summary'] ?? '',
