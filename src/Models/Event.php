@@ -82,7 +82,7 @@ class Event implements ModelInterface
         $decodeJson = static fn (mixed $value): mixed => is_string($value) ? (json_decode($value, true) ?? null) : $value;
 
         return new static(
-            id:                 $data['id'] ?? null,
+            id:                 isset($data['id']) ? (string) $data['id'] : null,
             googleId:           $data['google_id'] ?? null,
             calendarGoogleId:   $data['calendar_google_id'] ?? null,
             userId:             (int) ($data['user_id'] ?? 1),

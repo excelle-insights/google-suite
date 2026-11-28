@@ -50,7 +50,7 @@ class SentEmail implements ModelInterface
     public static function fromArray(array $data): static
     {
         return new static(
-            id:                 $data['id'] ?? null,
+            id:                 isset($data['id']) ? (string) $data['id'] : null,
             messageGoogleId:    $data['message_google_id'] ?? null,
             threadId:           $data['thread_id'] ?? null,
             userId:             (int) ($data['user_id'] ?? 1),
